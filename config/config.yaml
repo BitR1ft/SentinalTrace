@@ -1,0 +1,29 @@
+# SentinelTrace Configuration
+monitor:
+  poll_interval: 1.0
+  max_processes: 500
+
+tracer:
+  max_queue_size: 50000
+  sampling_rate: 1
+
+database:
+  path: sentineltrace.db
+  max_size_mb: 500
+  retention_days: 7
+
+logging:
+  level: INFO
+  file: logs/sentineltrace.log
+  max_bytes: 10485760
+  backup_count: 5
+
+detection:
+  score_decay_per_minute: 5.0
+  cooldown_seconds: 30
+  alert_threshold: 10
+
+gui:
+  refresh_interval_ms: 1000
+  max_event_stream_lines: 10000
+  dark_theme: true
