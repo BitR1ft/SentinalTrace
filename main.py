@@ -16,7 +16,6 @@ logger = logging.getLogger("sentineltrace")
 
 
 def make_db_callback(db: DatabaseManager, monitor: ProcessMonitor):
-    """Returns an event handler that writes everything to SQLite."""
     def on_event(evt):
         if evt.type == EventType.PROCESS_STARTED:
             pi = monitor.get_processes().get(evt.pid)
@@ -26,7 +25,6 @@ def make_db_callback(db: DatabaseManager, monitor: ProcessMonitor):
             db.update_process_end(evt.pid)
         else:
             db.insert_event(evt.pid, evt.type.name, str(evt.data))
-        # Snapshot on every event
         pi = monitor.get_processes().get(evt.pid)
         if pi:
             db.insert_snapshot(pi.pid, pi.cpu, pi.mem_rss, pi.fd_count)
@@ -55,10 +53,9 @@ def cmd_tree(monitor: ProcessMonitor):
         for child in tree.get(pid, []):
             _print(child, depth + 1)
 
-    # Find roots (ppid not in process list)
-    pids = set(procs)
+    pids  = set(procs)
     roots = [pid for pid in pids if procs[pid].ppid not in pids]
-    for r in sorted(roots)[:5]:   # limit output
+    for r in sorted(roots)[:5]:
         _print(r)
 
 
@@ -78,16 +75,26 @@ def cmd_monitor(monitor: ProcessMonitor, db: DatabaseManager, interval: float):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="SentinelTrace v0.1")
-    parser.add_argument("--list",     action="store_true", help="List processes and exit")
-    parser.add_argument("--tree",     action="store_true", help="Print process tree and exit")
-    parser.add_argument("--monitor",  action="store_true", help="Start live monitor")
-    parser.add_argument("--pid",      type=int,            help="Monitor a specific PID")
-    parser.add_argument("--interval", type=float, default=1.0, help="Poll interval (seconds)")
-    parser.add_argument("--db",       default="sentineltrace.db", help="SQLite DB path")
+    parser = argparse.ArgumentParser(description="SentinelTrace v1.0")
+    parser.add_argument("--list",     action="store_true")
+    parser.add_argument("--tree",     action="store_true")
+    parser.add_argument("--monitor",  action="store_true")
+    parser.add_argument("--gui",      action="store_true", help="Launch dashboard")
+    parser.add_argument("--pid",      type=int)
+    parser.add_argument("--interval", type=float, default=1.0)
+    parser.add_argument("--db",       default="sentineltrace.db")
     args = parser.parse_args()
 
-    logger.info("SentinelTrace v0.1 — started")
+    logger.info("SentinelTrace v1.0 — started")
+
+    if args.gui:
+        from PyQt6.QtWidgets import QApplication
+        from gui.main_window import MainWindow
+        app = QApplication(sys.argv)
+        win = MainWindow()
+        win.show()
+        sys.exit(app.exec())
+
     monitor = ProcessMonitor(poll_interval=args.interval)
     db      = DatabaseManager(db_path=args.db)
 
