@@ -1,0 +1,11 @@
+name: ReverseShell_Custom
+description: Custom reverse shell detection rule
+severity: CRITICAL
+score: 85
+type: sequence
+sequence:
+  - socket
+  - connect
+  - dup2
+  - execve
+max_gap: 30

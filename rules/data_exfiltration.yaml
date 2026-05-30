@@ -1,0 +1,12 @@
+name: DataExfiltration
+description: Mass file reads followed by outbound connections
+severity: HIGH
+score: 65
+type: sequence
+sequence:
+  - open
+  - read
+  - socket
+  - connect
+  - send
+max_gap: 40

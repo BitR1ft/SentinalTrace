@@ -1,0 +1,12 @@
+name: CryptoMiner
+description: High frequency network + CPU pattern typical of miners
+severity: HIGH
+score: 60
+type: frequency
+syscalls:
+  - socket
+  - connect
+  - send
+  - recv
+threshold: 15
+window_size: 30
