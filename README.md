@@ -1,6 +1,8 @@
 # SentinelTrace
+Linux Behavioral Monitoring & Syscall Analysis Framework  
 
-Linux Behavioral Monitoring & Syscall Analysis Framework
+By: Muhammad Adeel Haider (BitR1ft)  
+Air University · National Centre for Cyber Security (NCSA)  
 
 ## What it does
 
